@@ -20,3 +20,26 @@ _regsecrets_ for MemProcFS exposes mimikatz functionality in the folder `/py/reg
 4) Start MemProcFS.
 
 #### Last updated: 2021-03-21
+
+## TrueCrypt Cached Passphrase Finder
+
+#### Author:
+Adapted from Volatility3 TrueCrypt plugin for MemProcFS
+
+#### Overview:
+_truecrypt_ for MemProcFS scans Windows memory dumps to find cached TrueCrypt passphrases. The plugin exposes results in the folder `/py/truecrypt/` in the file system root. When TrueCrypt mounts encrypted volumes, it caches passphrases in kernel memory within the `truecrypt.sys` driver, which this plugin extracts.
+<p align="center"><img src="https://github.com/user-attachments/assets/placeholder-truecrypt.png" height="375"/></p>
+
+#### Installation instructions:
+1) Ensure MemProcFS supported version of 64-bit Python for Windows is on the system path (or specify in `-pythonpath` option when starting MemProcFS).
+2) Copy the _truecrypt_ plugin files from [`/files/plugins/pym_truecrypt`](https://github.com/ufrisk/MemProcFS-plugins/tree/master/files/plugins/pym_truecrypt) to corresponding folder in MemProcFS - overwriting any existing files there.
+3) Start MemProcFS with a memory dump containing TrueCrypt activity.
+4) Access results in `/py/truecrypt/passphrases.txt`.
+
+#### Features:
+- Scans `truecrypt.sys` kernel module for cached passphrases
+- Validates passphrases (5-64 characters, printable ASCII)
+- Reports memory offsets, lengths, and plaintext passphrases
+- Handles incomplete or corrupted memory gracefully
+
+#### Last updated: 2025-01-05
